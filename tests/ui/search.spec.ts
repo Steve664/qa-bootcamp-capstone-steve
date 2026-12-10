@@ -1,6 +1,6 @@
 
 import { test, expect } from '@playwright/test';
-import { ToolshopPage } from './Pages/ToolshopPage';
+import { ToolshopPage } from '../Pages/ToolshopPage';
 
 test('TS-01 - Search products by name', async ({ page }) => {
   const toolshop = new ToolshopPage(page);
