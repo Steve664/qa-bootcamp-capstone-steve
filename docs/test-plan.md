@@ -28,32 +28,37 @@ Login, registration, checkout, payments, extensive security testing and load tes
 
 | ID | Scenario and steps | Expected result | Expected result source | Type | Automate |
 |---|---|---|---|---|---|
-| TS-01 | Search for a valid product name. | Only matching products appear. | Brief | UI + API | Yes |
-| TS-02 | Search using part of a product name. | Relevant partial matches appear. | Assumption | UI + API | Yes |
-| TS-03 | Search using uppercase and lowercase letters. | Results are case-insensitive. | Assumption | UI | Yes |
-| TS-04 | Search for a product that does not exist. | A clear no-results message appears. | Assumption | UI | Yes |
-| TS-05 | Search using one-, two- and three-character terms. | Search accepts valid short terms. | Product owner / Assumption | UI | Yes |
-| TS-06 | Select a category filter. | Only products in that category appear. | Brief | UI + API | Yes |
-| TS-07 | Apply minimum and maximum price filters. | Only products within the price range appear. | Brief / Assumption | UI + API | Yes |
-| TS-08 | Test products exactly at the minimum and maximum price boundaries. | Products at both boundaries are included. | Assumption | API | Yes |
-| TS-09 | Sort products by name in both directions. | Products appear alphabetically in the selected direction. | Brief / Assumption | UI + API | Yes |
-| TS-10 | Sort products by price in both directions. | Products appear in the correct price order. | Brief | UI + API | Yes |
-| TS-11 | Combine search, category and price filters. | All displayed products satisfy every selected condition. | Assumption | UI + API | Yes |
-| TS-12 | Compare product names and prices between UI and API. | Both return consistent product information. | API documentation / Assumption | UI + API | Yes |
-| TS-13 | Apply filters and then change the sorting option. | Filters remain applied and results are correctly sorted. | Assumption | UI | Yes |
-| TS-14 | Measure search and filter response times. | Results load within the agreed performance target. | Product owner | UI + API | Yes |
-
+| TS-01 | Search for a valid product name, such as `pliers`. | Products whose names contain the term appear; unrelated products do not. | Product owner's answers | UI + API | Yes |
+| TS-02 | Search using part of a product name that occurs in the middle of the name. | Products containing the term anywhere in the name appear. | Product owner's answers | UI + API | Yes |
+| TS-03 | Search using uppercase and lowercase versions of the same term. | Both searches return equivalent matching products. | Product owner's answers | UI | Yes |
+| TS-04 | Submit an empty search. | The full catalogue is shown. | Product owner's answers | UI | Yes |
+| TS-05 | Search with spaces before and after a valid term. | Leading and trailing spaces are ignored and matching products appear. | Product owner's answers | UI | Yes |
+| TS-06 | Search using special characters as plain text. | Characters are treated as text and the page does not break. | Product owner's answers | UI | Yes |
+| TS-07 | Search for a term that matches no products. | A clear no-results message appears; the page is not blank. | Product owner's answers | UI | Yes |
+| TS-08 | Select a category. | Only products in the selected category appear. | Brief | UI + API | Yes |
+| TS-09 | Apply a minimum and maximum price range. | Only products within the selected range appear. | Brief | UI + API | Yes |
+| TS-10 | Check products priced exactly at the minimum and maximum boundaries. | Products at both boundaries are included. | Product owner's answers | API | Yes |
+| TS-11 | Combine a search term, category and price range. | Every result satisfies all three conditions. | Product owner's answers | UI + API | Yes |
+| TS-12 | Sort products by name in ascending and descending directions. | All results are sorted in the selected name order. | Brief; all-results sorting: product owner's answers | UI + API | Yes |
+| TS-13 | Sort products by price in ascending and descending directions. | All results are sorted in the selected price order, across all pages. | Brief; all-results sorting: product owner's answers | UI + API | Yes |
+| TS-14 | Compare product names and prices returned by the API with those displayed by the UI for the same search. | The UI and API show consistent product information. | API documentation and product owner's answers | UI + API | Yes |
+| TS-15 | Measure search and filter response time under normal conditions. | Results appear within about 2 seconds. | Product owner's answers | UI + API | Yes |
+| TS-16 | Search with a reasonably long term. | The page remains usable and does not break. No maximum length is asserted because none is defined. | Assumption | UI | Manual |
+| TS-17 | Observe the order of products with equal prices. | Overall price order remains correct; no specific order within equal-price groups is required. | Assumption | UI + API | Manual |
+| TS-18 | Check the product discovery experience on mobile and with accessibility needs. | Not assessed in this cycle because release expectations are undecided. | Product owner: not decided | UI | No | 
 
 ## 6. Test data and environment
 
 ### Test data
 
-- Product names such as pliers and hammer.
-- Partial and case-varied search terms.
-- Invalid search terms.
-- Existing product categories.
-- Minimum and maximum price values.
-- Products at different prices.
+- Existing product names, including pliers and hammer.
+- Full and partial search terms, with upper- and lowercase variations.
+- Empty search, leading/trailing spaces and special-character search terms.
+- A term that returns no products.
+- Existing categories.
+- Minimum and maximum price values, including products at the boundaries where available.
+- A reasonably long search term.
+- Current catalogue data retrieved during the test run.
 
 ### Environment
 
