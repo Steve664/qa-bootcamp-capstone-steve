@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('TS-10 - Filter products by price range', async ({ request }) => {
+test('TS-09 Apply a minimum and maximum price range.', async ({ request }) => {
   const response = await request.get(
     'https://api.practicesoftwaretesting.com/products',
     {
