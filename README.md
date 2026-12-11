@@ -1,71 +1,53 @@
-# QA Bootcamp Week 2 Starter
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+# QA Bootcamp Capstone – Toolshop Testing
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+## Project overview
 
-There are no tests in this repo. You will write them during the week.
+This project tests the Toolshop application using Playwright, TypeScript and API requests.
 
-## Prerequisites
+## How to run the tests
 
-Install these before you start:
+Run these commands from the project root:
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+```bash
+npm install
+npx playwright install chromium
+npx playwright test
+```
 
-## Setup
+To run an individual test:
 
-Run these steps in order from a terminal.
+```bash
+npx playwright test tests/ui/
+```
 
-1. Clone the repo and open the folder:
+## Test coverage
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+### Automated scenarios
 
-2. Install the dependencies:
+- **TS-01:** Search for a valid product name.
+- **TS-09:** Apply a minimum and maximum price range.
+- **TS-13:** Sort products by price.
 
-   ```bash
-   npm install
-   ```
+### Manual scenarios
 
-3. Install the Chromium browser for Playwright:
+The following scenarios were executed manually:
 
-   ```bash
-   npx playwright install chromium
-   ```
+TS-02, TS-03, TS-04, TS-05, TS-06, TS-07, TS-08, TS-10, TS-11, TS-12, TS-14, TS-15, TS-16, TS-17 and TS-18.
 
-4. Copy `.env.example` to `.env`:
+Manual results and observations are recorded in `docs/test-plan.md`.
 
-   ```bash
-   cp .env.example .env
-   ```
+## Known defects
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+1. **Category filtering:** Selecting a category causes the product list to disappear.
+2. **Combined search and category filtering:** Selecting a category removes the active search.
+3. **Sorting after a new search:** The selected sorting option remains visible, but sorting is not reapplied. Selecting another option and switching back applies it.
 
-5. Check that your setup works:
+These are known application defects identified during testing. They should not be confused with test automation failures.
 
-   ```bash
-   npm run check
-   ```
+## Test limitations
 
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
-
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
-
-## Folders
-
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
-
-## Scripts
-
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+- Only three scenarios were automated in this cycle.
+- The remaining scenarios were tested manually.
+- TS-18 accessibility expectations were not assessed because requirements were undecided.
+- TS-13 automation checks the first page only; full cross-page sorting has not been established by that test.

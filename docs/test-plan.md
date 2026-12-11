@@ -46,7 +46,27 @@ Login, registration, checkout, payments, extensive security testing and load tes
 | TS-16 | Search with a reasonably long term. | The page remains usable and does not break. No maximum length is asserted because none is defined. | Assumption | UI | Manual |
 | TS-17 | Observe the order of products with equal prices. | Overall price order remains correct; no specific order within equal-price groups is required. | Assumption | UI + API | Manual |
 | TS-18 | Check the product discovery experience on mobile and with accessibility needs. | Not assessed in this cycle because release expectations are undecided. | Product owner: not decided | UI | No | 
-
+### Test Status
+| Test ID | Execution method | Status |
+|---------|-----------------|--------|
+| TS-01   | Automated        | Pass |
+| TS-02   | Manual           | Pass |
+| TS-03   | Manual           | Pass |
+| TS-04   | Manual           | Pass |
+| TS-05   | Manual           | Pass |
+| TS-06   | Manual           | Pass |
+| TS-07   | Manual           | Pass |
+| TS-08   | Manual           | Fail |
+| TS-09   | Automated        | Pass |
+| TS-10   | Manual           | Pass |
+| TS-11   | Manual           | Fail |
+| TS-12   | Manual           | Pass with defect |
+| TS-13   | Automated        | Pass, first-page scope |
+| TS-14   | Manual           | Pass |
+| TS-15   | Manual           | Pass – 173 ms recorded |
+| TS-16   | Manual           | Pass |
+| TS-17   | Manual           | Pass |
+| TS-18   | Manual           | Partially assessed |
 ## 6. Test data and environment
 
 ### Test data
